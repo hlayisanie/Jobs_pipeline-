@@ -1,0 +1,9 @@
+offerzen_jobs_profile:
+  target: dev
+  outputs:
+    dev:
+      type: sqlite
+      threads: 1
+      database: pipeline.db
+      schema: main
+      schema_directory: "./"

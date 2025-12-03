@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: sqlite
+    schema: main
+    tables:
+      - name: jobs_history
+      - name: jobs_current
+
+models:
+  - name: jobs_bronze
+    tests:
+      - unique:
+          column_name: job_id
+      - not_null:
+          column_name: job_id
+
+  - name: jobs_silver
+    tests:
+      - not_null:
+          column_name: department
+      - accepted_values:
+          column_name: location
+          values: ["South Africa", "Netherlands"]
+
+  - name: jobs_gold
+    tests:
+      - not_null:
+          column_name: total_jobs
